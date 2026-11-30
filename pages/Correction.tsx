@@ -2,6 +2,8 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Zap, ShieldCheck, History, ArrowRight, MessageCircle, Info, CheckCircle2, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { correctionTitle, correctionGuide } from '../correction-content.mjs';
 import { getWhatsAppLink, PROCEDURES_TIPS } from '../constants';
 import FacebookFeed from '../components/FacebookFeed';
 import ImageWithFallback from '../components/ImageWithFallback';
@@ -9,7 +11,7 @@ import ImageWithFallback from '../components/ImageWithFallback';
 const Correction: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Correção de Micropigmentação Antiga em Curitiba | Divas da Micro";
+    document.title = correctionTitle;
   }, []);
 
   return (
@@ -38,11 +40,11 @@ const Correction: React.FC = () => {
             </div>
 
             <h1 className="text-xl sm:text-3xl md:text-5xl font-serif font-bold leading-tight tracking-tight">
-              Sua Micropigmentação Antiga Tem <span className="text-[#D4567D]">Solução Natural</span>
+              Correção de micropigmentação antiga <span className="text-[#D4567D]">em Curitiba</span>
             </h1>
 
             <p className="text-xs sm:text-sm md:text-base text-gray-200 font-normal leading-[1.45] max-w-2xl mx-auto">
-              Revertemos sobrancelhas cinzas, azuladas ou avermelhadas sem dor e sem laser agressivo, devolvendo a leveza e a jovialidade ao seu olhar.
+              Se o tom ou o desenho das suas sobrancelhas mudou, uma avaliação individual ajuda a entender o que pode ser corrigido.
             </p>
 
             <div className="pt-2 flex flex-col items-center gap-1">
@@ -116,12 +118,23 @@ const Correction: React.FC = () => {
               <div className="p-3 bg-white rounded-xl shadow-2xs border border-gray-200/80 flex items-center gap-2.5">
                 <ShieldCheck size={22} className="text-green-600 shrink-0" />
                 <div>
-                  <p className="text-xs font-bold text-gray-900">Procedimento 100% Indolor em Pele Madura</p>
-                  <p className="text-[11px] text-gray-600">Atendimento domiciliar disponível em Curitiba e RMC</p>
+                  <p className="text-xs font-bold text-gray-900">Avaliação individual para pele madura</p>
+                  <p className="text-[11px] text-gray-600">Atendimento domiciliar mediante consulta</p>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-6 sm:py-10 max-w-5xl mx-auto px-2.5 sm:px-4 md:px-6">
+        <div className="bg-white rounded-2xl border border-pink-100 p-4 sm:p-7 space-y-3">
+          <h2 className="text-lg sm:text-2xl font-serif font-bold text-gray-900">{correctionGuide.title}</h2>
+          <p className="text-sm text-gray-700">{correctionGuide.intro}</p>
+          <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-700">
+            {correctionGuide.items.map((item) => <li key={item}>{item}</li>)}
+          </ol>
+          <Link to="/agenda" className="inline-flex items-center min-h-[44px] font-semibold text-[#B84A6B] underline">Solicitar avaliação</Link>
         </div>
       </section>
 
