@@ -1,6 +1,7 @@
 
 {
   "rewrites": [
+    { "source": "/correcao", "destination": "/correcao-entrada.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
