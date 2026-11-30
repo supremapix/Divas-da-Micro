@@ -1,0 +1,12 @@
+export const correctionPath = '/correcao';
+export const correctionTitle = 'Correção de Micropigmentação Antiga em Curitiba | Divas da Micro';
+export const correctionDescription = 'Entenda o que a Divas da Micro avalia antes de corrigir uma micropigmentação antiga de sobrancelhas. Atendimento no Batel ou em domicílio, sob consulta.';
+export const correctionGuide = {
+  title: 'O que separar para avaliar sua micropigmentação antiga',
+  intro: 'Na Divas da Micro, em Curitiba, a avaliação ajuda a entender se a prioridade é ajustar o tom, revisar o desenho ou esclarecer o que é possível no seu caso. Uma foto ajuda na conversa inicial, mas não confirma a técnica nem o resultado.',
+  items: [
+    'Faça uma foto de frente com luz natural, sem filtro e sem maquiagem nas sobrancelhas. Evite fotos antigas para mostrar a cor atual.',
+    'Informe quando fez a micropigmentação, se houve retoques ou remoção e o que mudou desde então: o tom, a forma ou os dois.',
+    'Ao pedir a avaliação, diga se prefere ir ao estúdio no Batel ou consultar a possibilidade de atendimento domiciliar. A equipe confirma o local e a disponibilidade.',
+  ],
+};
