@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { MessageCircle, Phone, Mail, ChevronUp } from 'lucide-react';
 import { CONTACT_INFO, getWhatsAppLink } from '../constants';
+import './FloatingButtons.css';
 
 const FloatingButtons: React.FC = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -36,7 +37,7 @@ const FloatingButtons: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-20 sm:bottom-6 right-3 sm:right-6 flex flex-col gap-2 z-30 pointer-events-auto">
+    <div className="divas-floating-actions">
       {/* Scroll Top Button - Compacto e fora da área dos CTAs */}
       {showScrollTop && (
         <button
@@ -50,7 +51,7 @@ const FloatingButtons: React.FC = () => {
       )}
 
       {/* Desktop Quick Actions */}
-      <div className="hidden md:flex flex-col gap-2">
+      <div className="hidden md:flex flex-col items-end gap-2">
         {/* Email */}
         <a
           id="btn-float-email"
@@ -70,19 +71,19 @@ const FloatingButtons: React.FC = () => {
         >
           <Phone size={18} />
         </a>
-
-        {/* WhatsApp */}
-        <a
-          id="btn-float-whatsapp"
-          href={getWhatsAppLink('Botão Flutuante Desktop')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-11 h-11 bg-[#25D366] text-white rounded-full shadow-lg hover:bg-[#20bd5a] flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 animate-pulse"
-          aria-label="Conversar pelo WhatsApp"
-        >
-          <MessageCircle size={22} />
-        </a>
       </div>
+
+      <a
+        id="btn-float-whatsapp"
+        className="divas-floating-whatsapp"
+        href={getWhatsAppLink('Botão Flutuante Desktop')}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp com a Divas da Micro"
+      >
+        <MessageCircle size={21} aria-hidden="true" />
+        <span>Falar no WhatsApp</span>
+      </a>
     </div>
   );
 };
