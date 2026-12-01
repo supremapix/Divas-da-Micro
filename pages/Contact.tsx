@@ -12,6 +12,8 @@ const BATEL_COORDS = { lat: -25.4474, lng: -49.2847 };
 
 const Contact: React.FC = () => {
   const [step, setStep] = useState(1);
+  const [modalidade, setModalidade] = useState<'estudio' | 'domicilio' | ''>('');
+  const isDomicilio = modalidade === 'domicilio';
   const [distance, setDistance] = useState<number | null>(null);
   const [travelTime, setTravelTime] = useState<number | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
@@ -32,11 +34,11 @@ const Contact: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Agendamento VIP | Divas da Micro Curitiba - Atendimento Domiciliar";
+    document.title = "Agendamento em Curitiba | Divas Espaço da Beleza";
   }, []);
 
   const calculateDistance = () => {
-    if (!navigator.geolocation) {
+    if (!isDomicilio || !navigator.geolocation) {
       setStep(4);
       return;
     }
@@ -75,8 +77,9 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!modalidade) return;
     
-    const timeWindow = travelTime 
+    const timeWindow = isDomicilio && travelTime 
       ? `Estimativa de chegada: entre ${travelTime - 20} e ${travelTime + 20} minutos após saída do Batel.`
       : '';
 
@@ -84,10 +87,11 @@ const Contact: React.FC = () => {
       `*CLIENTE:* ${formData.nome}\n` +
       `*WHATSAPP:* ${formData.whatsapp}\n` +
       `*SERVIÇO:* ${formData.servico}\n\n` +
-      `*ENDEREÇO:* ${formData.rua}, ${formData.numero}\n` +
-      `*BAIRRO:* ${formData.bairro} | *CEP:* ${formData.cep}\n\n` +
+      (isDomicilio
+        ? `*MODALIDADE:* Atendimento domiciliar (sob consulta)\n*ENDEREÇO:* ${formData.rua}, ${formData.numero}\n*BAIRRO OU CIDADE:* ${formData.bairro}${formData.cep.trim() ? ` | *CEP:* ${formData.cep}` : ''}\n\n`
+        : '*MODALIDADE:* Estúdio no Batel, Curitiba\n\n') +
       `*DATA PREFERENCIAL:* ${formData.data} às ${formData.horario}\n` +
-      `${distance ? `*DISTÂNCIA DO BATEL:* ${distance}km\n` : ''}` +
+      `${isDomicilio && distance ? `*DISTÂNCIA DO BATEL:* ${distance}km\n` : ''}` +
       `${timeWindow ? `*LOGÍSTICA:* ${timeWindow}\n` : ''}\n` +
       `*OBSERVAÇÕES:* ${formData.mensagem || 'Nenhuma'}`;
     
@@ -96,7 +100,7 @@ const Contact: React.FC = () => {
 
   const steps = [
     { id: 1, title: 'Contato', icon: <User size={16}/> },
-    { id: 2, title: 'Endereço', icon: <MapPin size={16}/> },
+    { id: 2, title: 'Local', icon: <MapPin size={16}/> },
     { id: 3, title: 'Data/Hora', icon: <CalendarIcon size={16}/> },
     { id: 4, title: 'Resumo', icon: <Navigation size={16}/> },
   ];
@@ -227,6 +231,23 @@ const Contact: React.FC = () => {
                   <h2 className="text-sm sm:text-base font-serif font-bold text-gray-900">Passo 2: Local de Atendimento</h2>
                 </div>
 
+                <fieldset className="rounded-xl border border-pink-100 p-3.5">
+                  <legend className="px-1 text-sm font-bold text-gray-900">Como você prefere ser atendida?</legend>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900">
+                      <input type="radio" name="modalidade" value="estudio" checked={modalidade === 'estudio'} onChange={() => setModalidade('estudio')} className="accent-[#B84A6B]" />
+                      No estúdio, no Batel
+                    </label>
+                    <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900">
+                      <input type="radio" name="modalidade" value="domicilio" checked={isDomicilio} onChange={() => setModalidade('domicilio')} className="accent-[#B84A6B]" />
+                      Em domicílio, sob consulta
+                    </label>
+                  </div>
+                  {modalidade === 'estudio' && <p className="mt-2 text-sm text-gray-700">Você não precisa informar o endereço da sua casa para ir ao estúdio.</p>}
+                  {isDomicilio && <p className="mt-2 text-sm text-gray-700">Informe onde seria a visita. A equipe confirma a disponibilidade e as condições pelo WhatsApp.</p>}
+                </fieldset>
+
+                {isDomicilio && (
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                     <div className="sm:col-span-3">
@@ -289,6 +310,7 @@ const Contact: React.FC = () => {
                     </div>
                   </div>
                 </div>
+                )}
 
                 <div className="flex gap-2.5 pt-2">
                   <button 
@@ -299,7 +321,7 @@ const Contact: React.FC = () => {
                   </button>
                   <button 
                     onClick={handleNext}
-                    disabled={!formData.rua || !formData.numero || !formData.bairro}
+                    disabled={!modalidade || (isDomicilio && (!formData.rua.trim() || !formData.numero.trim() || !formData.bairro.trim()))}
                     className="flex-1 min-h-[40px] h-10 bg-[#D4567D] hover:bg-[#B84A6B] text-white rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all shadow-xs active:scale-98"
                   >
                     <span>Avançar para Data</span> <ChevronRight size={16} />
@@ -379,7 +401,7 @@ const Contact: React.FC = () => {
                     disabled={!formData.data}
                     className="flex-1 min-h-[40px] h-10 bg-[#D4567D] hover:bg-[#B84A6B] text-white rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all shadow-xs active:scale-98"
                   >
-                    {isCalculating ? 'Calculando...' : <span>Revisar e Confirmar</span>} <ChevronRight size={16} />
+                    {isCalculating ? 'Calculando...' : <span>Revisar solicitação</span>} <ChevronRight size={16} />
                   </button>
                 </div>
               </motion.div>
@@ -415,7 +437,7 @@ const Contact: React.FC = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500 font-medium">Local:</span>
-                    <span className="font-bold text-gray-900">{formData.bairro}</span>
+                    <span className="font-bold text-gray-900">{isDomicilio ? `Domicílio a confirmar · ${formData.bairro}` : 'Estúdio no Batel, Curitiba'}</span>
                   </div>
                 </div>
 
