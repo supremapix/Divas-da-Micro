@@ -214,7 +214,7 @@ const Contact: React.FC = () => {
                     disabled={!formData.nome || !formData.whatsapp}
                     className="w-full min-h-[40px] h-10 bg-[#D4567D] hover:bg-[#B84A6B] text-white rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all shadow-xs active:scale-98"
                   >
-                    <span>Avançar para Endereço</span> <ChevronRight size={17} />
+                    <span>Avançar para Local</span> <ChevronRight size={17} />
                   </button>
                 </div>
               </motion.div>
