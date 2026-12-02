@@ -7,6 +7,8 @@ export const correctionGuide = {
   items: [
     'Faça uma foto de frente com luz natural, sem filtro e sem maquiagem nas sobrancelhas. Evite fotos antigas para mostrar a cor atual.',
     'Informe quando fez a micropigmentação, se houve retoques ou remoção e o que mudou desde então: o tom, a forma ou os dois.',
+    'Se tiver fotos do trabalho anterior, identifique quais são de logo após o procedimento e quais mostram a sobrancelha depois de cicatrizada. Para mostrar como ela está hoje, priorize uma foto recente.',
+    'Se o que incomoda é a diferença entre as duas sobrancelhas, diga em qual lado você percebe a diferença e aponte onde: no início, no arco ou na ponta. A equipe usa essa descrição como ponto de partida, não como diagnóstico por foto.',
     'Ao pedir a avaliação, diga se prefere ir ao estúdio no Batel ou consultar a possibilidade de atendimento domiciliar. A equipe confirma o local e a disponibilidade.',
   ],
 };
