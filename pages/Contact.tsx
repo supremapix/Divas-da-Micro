@@ -7,6 +7,7 @@ import {
   Sparkles, MessageCircle
 } from 'lucide-react';
 import { CONTACT_INFO } from '../constants';
+import { agendaIntro, agendaTitle } from '../agenda-content.mjs';
 
 const BATEL_COORDS = { lat: -25.4474, lng: -49.2847 };
 
@@ -34,7 +35,7 @@ const Contact: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Agendamento em Curitiba | Divas Espaço da Beleza";
+    document.title = agendaTitle;
   }, []);
 
   const calculateDistance = () => {
@@ -118,7 +119,7 @@ const Contact: React.FC = () => {
             Agende Sua <span className="text-[#D4567D]">Avaliação Gratuita</span>
           </h1>
           <p className="text-xs sm:text-sm text-gray-700 max-w-xl mx-auto leading-[1.45] font-normal">
-            Preencha os dados para preparar uma solicitação de atendimento em Curitiba e RMC. Revise e envie a mensagem no WhatsApp; data, horário e local dependem da confirmação da equipe.
+            {agendaIntro}
           </p>
         </div>
       </section>
