@@ -5,6 +5,10 @@
       "destination": "/correcao-entrada.html"
     },
     {
+      "source": "/agenda",
+      "destination": "/agenda-entrada.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
