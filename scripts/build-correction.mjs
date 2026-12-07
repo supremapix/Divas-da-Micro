@@ -49,4 +49,21 @@ await writeFile('dist/agenda-entrada.html', buildPage({
  path: '/agenda', title: agendaTitle, description: agendaIntro,
  body: '<h1>Solicite sua avaliação</h1><p>' + escapeHTML(agendaIntro) + '</p><p><a href="/correcao">Veja o que preparar para uma avaliação de correção</a></p>',
 }));
-console.log('Generated route-specific HTML for correction and appointment pages.');
+await writeFile('dist/servicos-entrada.html', buildPage({
+ path: '/servicos',
+ title: 'Serviços de Micropigmentação e Correção em Curitiba | Divas da Micro',
+ description: 'Conheça os serviços de micropigmentação e correção de sobrancelhas, olhos e lábios da Divas da Micro, com avaliação no Batel, em Curitiba.',
+ body: '<h1>Serviços de micropigmentação e correção em Curitiba</h1>' +
+  '<p>Conheça as opções para sobrancelhas, olhos e lábios. Na avaliação, explique o que gostaria de ajustar e informe se já fez micropigmentação ou outro procedimento na região.</p>' +
+  '<p><a href="/correcao">Correção de micropigmentação antiga</a> · <a href="/agenda">Solicitar avaliação</a></p>',
+}));
+
+await writeFile('dist/cuidados-entrada.html', buildPage({
+ path: '/cuidados',
+ title: 'Cuidados e Cicatrização da Micropigmentação em Curitiba | Divas da Micro',
+ description: 'Guia da Divas da Micro sobre dúvidas antes da micropigmentação e orientações individuais para o acompanhamento da cicatrização.',
+ body: '<h1>Cuidados e cicatrização da micropigmentação</h1>' +
+  '<p>Converse com a profissional sobre o preparo, o acompanhamento e como tirar dúvidas depois do procedimento. As orientações variam conforme a região tratada e a avaliação individual.</p>' +
+  '<p><a href="/servicos">Conhecer os serviços</a> · <a href="/agenda">Solicitar avaliação</a></p>',
+}));
+console.log('Generated route-specific HTML for correction, appointment, services and care pages.');
