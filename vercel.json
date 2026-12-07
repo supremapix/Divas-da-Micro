@@ -9,6 +9,14 @@
       "destination": "/agenda-entrada.html"
     },
     {
+      "source": "/servicos",
+      "destination": "/servicos-entrada.html"
+    },
+    {
+      "source": "/cuidados",
+      "destination": "/cuidados-entrada.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
