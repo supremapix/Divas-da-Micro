@@ -1,6 +1,7 @@
 
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Sparkles, Eye, Heart, CheckCircle2, MessageCircle, ShieldCheck, Zap, ArrowRight } from 'lucide-react';
 import { SERVICES, getWhatsAppLink } from '../constants';
 import ButterflyLogo from '../components/ButterflyLogo';
@@ -38,9 +39,21 @@ const Services: React.FC = () => {
             </h1>
 
             <p className="text-xs sm:text-sm md:text-base text-gray-700 max-w-2xl mx-auto leading-[1.45] font-normal">
-              Técnicas suaves e anestésicos potentes desenvolvidos especialmente para mulheres 60+, corrigindo procedimentos antigos e realçando sua beleza natural.
+              Conheça os serviços para sobrancelhas, olhos e lábios. Se você já fez micropigmentação, conte na avaliação o que gostaria de ajustar no tom ou no desenho.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      <section aria-labelledby="avaliar-micropigmentacao-antiga-titulo" id="avaliar-micropigmentacao-antiga" className="scroll-mt-24 max-w-5xl mx-auto px-4 pt-6">
+        <div className="rounded-2xl border border-pink-200 bg-white p-4 sm:p-6">
+          <h2 id="avaliar-micropigmentacao-antiga-titulo" className="font-serif text-xl font-bold text-gray-900">Já tem micropigmentação nas sobrancelhas?</h2>
+          <p className="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-gray-700">
+            Antes de agendar um procedimento, peça uma avaliação. O guia explica quais fotos ajudam, como descrever o que mudou e o que conversar com a profissional no Batel ou ao consultar atendimento em domicílio.
+          </p>
+          <Link to="/correcao" className="mt-2 inline-flex min-h-11 items-center rounded-sm font-semibold text-[#8A284E] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+            Veja como preparar sua avaliação
+          </Link>
         </div>
       </section>
 
@@ -90,9 +103,9 @@ const Services: React.FC = () => {
                     <div className="space-y-1.5 pt-1">
                       {[
                         'Design personalizado pré-aprovado por você',
-                        'Anestésico tópico manipulado (100% indolor)',
-                        'Pigmentos orgânicos que não degradam para azul/vermelho',
-                        'Atendimento domiciliar VIP no seu lar'
+                        'Conversa sobre sensibilidade antes de decidir',
+                        'Escolha do tom discutida na avaliação',
+                        'Atendimento em domicílio sob consulta'
                       ].map((item, i) => (
                         <div key={i} className="flex items-center gap-2 text-gray-800 text-xs sm:text-sm font-medium">
                           <CheckCircle2 size={15} className="text-[#D4567D] shrink-0" />
@@ -111,7 +124,7 @@ const Services: React.FC = () => {
                       className="min-h-[40px] h-10 px-5 sm:px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs active:scale-98"
                     >
                       <MessageCircle size={17} />
-                      <span>Agendar no WhatsApp</span>
+                      <span>Consultar horários no WhatsApp</span>
                     </a>
                     <span className="text-[11px] text-gray-500 font-medium ml-1">Atendimento domiciliar ou estúdio</span>
                   </div>
@@ -149,20 +162,20 @@ const Services: React.FC = () => {
             <div className="p-3.5 sm:p-4 rounded-xl bg-gray-800/80 border border-gray-700 space-y-1.5">
               <div className="flex items-center gap-2 text-[#D4567D]">
                 <Zap size={20} />
-                <h3 className="text-sm font-bold text-white">Procedimento 100% Indolor</h3>
+                <h3 className="text-sm font-bold text-white">Conforto durante a sessão</h3>
               </div>
               <p className="text-xs text-gray-300 font-normal leading-[1.45]">
-                Protocolo exclusivo de anestésico tópico manipulado para relaxamento absoluto.
+                Conte à equipe sobre sua sensibilidade e tire suas dúvidas sobre conforto antes de decidir. A sensação varia de pessoa para pessoa.
               </p>
             </div>
             
             <div className="p-3.5 sm:p-4 rounded-xl bg-gray-800/80 border border-gray-700 space-y-1.5">
               <div className="flex items-center gap-2 text-[#D4567D]">
                 <CheckCircle2 size={20} />
-                <h3 className="text-sm font-bold text-white">Acompanhamento Vitalício</h3>
+                <h3 className="text-sm font-bold text-white">Orientação após a sessão</h3>
               </div>
               <p className="text-xs text-gray-300 font-normal leading-[1.45]">
-                Suporte contínuo via WhatsApp durante a cicatrização e fixação harmoniosa da cor.
+                Confirme com a equipe quais orientações e canais de acompanhamento se aplicam ao seu atendimento.
               </p>
             </div>
           </div>
