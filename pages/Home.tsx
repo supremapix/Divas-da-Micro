@@ -479,10 +479,10 @@ const Home: React.FC = () => {
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-1.5 text-[#D4567D] font-bold text-xs sm:text-sm">
                       <Zap size={16} />
-                      <span>Anestésico Premium Manipulado</span>
+                      <span>Conforto durante o procedimento</span>
                     </div>
                     <p className="text-xs text-gray-700 leading-snug">
-                      Zero dor durante todo o procedimento. Conforto total para você relaxar!
+                      Converse com a profissional sobre sensibilidade e conforto antes de decidir. A sensação varia de pessoa para pessoa.
                     </p>
                   </div>
                   <Link
@@ -1019,7 +1019,7 @@ const Home: React.FC = () => {
                   Guia de Cuidados e Dicas de Especialista
                 </h3>
                 <p className="text-sm sm:text-base text-gray-700 font-normal leading-relaxed">
-                  Tudo o que você precisa saber para manter seu procedimento impecável, com cicatrização perfeita e durabilidade máxima:
+                  Converse com a profissional sobre o preparo e o acompanhamento. As orientações variam conforme a região tratada e a avaliação individual:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
