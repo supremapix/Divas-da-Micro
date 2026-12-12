@@ -11,4 +11,10 @@ export const correctionGuide = {
     'Se o que incomoda é a diferença entre as duas sobrancelhas, diga em qual lado você percebe a diferença e aponte onde: no início, no arco ou na ponta. A equipe usa essa descrição como ponto de partida, não como diagnóstico por foto.',
     'Ao pedir a avaliação, diga se prefere ir ao estúdio no Batel ou consultar a possibilidade de atendimento domiciliar. A equipe confirma o local e a disponibilidade.',
   ],
+  questionsTitle: 'O que perguntar antes de decidir pela correção',
+  questions: [
+    'No meu caso, o que dá para avaliar sobre a cor que ficou e o que ainda precisa ser visto de perto?',
+    'O que pode mudar no desenho e quais limites do trabalho anterior precisam ser considerados?',
+    'Se houver uma proposta de correção, o que está incluído no orçamento e como será o acompanhamento depois?',
+  ],
 };
