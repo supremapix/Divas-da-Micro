@@ -8,6 +8,7 @@
   </url>
   <url>
     <loc>https://www.divasespacodabeleza.com.br/servicos</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -24,6 +25,7 @@
   </url>
   <url>
     <loc>https://www.divasespacodabeleza.com.br/cuidados</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -142,4 +144,22 @@
   <url><loc>https://www.divasespacodabeleza.com.br/cidade/sao-jose-dos-pinhais</loc><priority>0.8</priority></url>
   <url><loc>https://www.divasespacodabeleza.com.br/cidade/tijucas-do-sul</loc><priority>0.6</priority></url>
   <url><loc>https://www.divasespacodabeleza.com.br/cidade/tunas-do-parana</loc><priority>0.6</priority></url>
+  <url>
+    <loc>https://www.divasespacodabeleza.com.br/blog/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.divasespacodabeleza.com.br/blog/sobrancelha-cinza-azulada-como-corrigir-curitiba/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.divasespacodabeleza.com.br/blog/micropigmentacao-pele-madura-curitiba-regiao/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
