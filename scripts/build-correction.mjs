@@ -42,7 +42,9 @@ await writeFile('dist/correcao-entrada.html', buildPage({
   '<h1>Correção de micropigmentação antiga em Curitiba</h1>' +
   '<section><h2>' + escapeHTML(correctionGuide.title) + '</h2><p>' + escapeHTML(correctionGuide.intro) +
   '</p><ol>' + correctionGuide.items.map((item) => '<li>' + escapeHTML(item) + '</li>').join('') +
-  '</ol><p><a href="/agenda">Solicitar avaliação</a></p></section>',
+  '</ol><h3>' + escapeHTML(correctionGuide.questionsTitle) + '</h3><ul>' +
+  correctionGuide.questions.map((question) => '<li>' + escapeHTML(question) + '</li>').join('') +
+  '</ul><p><a href="/agenda">Solicitar avaliação</a></p></section>',
 }));
 
 await writeFile('dist/agenda-entrada.html', buildPage({

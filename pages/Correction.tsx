@@ -134,7 +134,13 @@ const Correction: React.FC = () => {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-700">
             {correctionGuide.items.map((item) => <li key={item}>{item}</li>)}
           </ol>
-          <Link to="/agenda" className="inline-flex items-center min-h-[44px] font-semibold text-[#B84A6B] underline">Solicitar avaliação</Link>
+          <div className="space-y-2 border-t border-pink-100 pt-4">
+            <h3 className="text-base font-semibold text-gray-900">{correctionGuide.questionsTitle}</h3>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
+              {correctionGuide.questions.map((question) => <li key={question}>{question}</li>)}
+            </ul>
+          </div>
+          <Link to="/agenda" className="inline-flex items-center min-h-[44px] rounded-sm font-semibold text-[#8A284E] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Solicitar avaliação</Link>
         </div>
       </section>
 
