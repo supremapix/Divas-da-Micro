@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/favicon-96x96.png",
+      "destination": "/apple-touch-icon.png"
+    },
+    {
+      "source": "/web-app-manifest-192x192.png",
+      "destination": "/android-chrome-192x192.png"
+    },
+    {
+      "source": "/web-app-manifest-512x512.png",
+      "destination": "/android-chrome-512x512.png"
+    },
+    {
       "source": "/correcao",
       "destination": "/correcao-entrada.html"
     },
